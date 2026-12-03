@@ -1,0 +1,6 @@
+{
+  "checks": [
+    "node bf.js hello.bf"
+  ],
+  "note": "Exemples et interpréteur brainfuck sans suite de tests : le seul contrôle possible est l'exécution d'un exemple (voir note)."
+}
