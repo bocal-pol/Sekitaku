@@ -1,0 +1,14 @@
+{
+  "name": "sekitaku",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interpreteur Brainfuck en Node et exemples",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/",
+    "test:pwgen": "node pwgen/test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

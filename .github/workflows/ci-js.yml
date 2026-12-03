@@ -1,0 +1,30 @@
+name: Sekitaku - Tests Node (interpreteur et exemples Brainfuck)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: sekitaku-js-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Node tests - bf.js and examples (Node 26)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      # Aucune dependance : node:test est inclus dans Node.
+      - name: Interpreter and examples tests
+        run: npm test
+
+      - name: pwgen tests
+        run: npm run test:pwgen
